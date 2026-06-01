@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteFinder - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e4e2e1",
+                    "inverse-primary": "#ffb3b1",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5c5c5c",
+                    "secondary": "#7c5800",
+                    "primary-fixed": "#ffdad8",
+                    "on-background": "#1a1c1c",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary-container": "#fffcfb",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "background": "#f9f9f9",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-secondary-container": "#6b4b00",
+                    "surface-dim": "#dadada",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface": "#1a1c1c",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2f3131",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#271900",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#ffdea8",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "tertiary-container": "#757474",
+                    "primary-container": "#db313f",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "surface-container-highest": "#e2e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "outline-variant": "#e4bebc",
+                    "surface": "#f9f9f9",
+                    "on-surface-variant": "#5b403f",
+                    "secondary-container": "#feb700",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "primary": "#b7122a",
+                    "secondary-fixed-dim": "#ffba20",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary-fixed-variant": "#474747"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-desktop": "40px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin-mobile": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["DM Sans"],
+                    "body-lg": ["DM Sans"],
+                    "display-lg": ["DM Sans"],
+                    "title-lg": ["DM Sans"],
+                    "body-sm": ["DM Sans"],
+                    "headline-md": ["DM Sans"],
+                    "headline-lg-mobile": ["DM Sans"],
+                    "label-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-indicator {
+            position: relative;
+        }
+        .active-nav-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+        .bg-warm-gradient {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f3f3f3 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface dark:bg-on-background shadow-sm flex justify-between items-center w-full px-container-mobile md:px-container-desktop h-16 fixed top-0 left-0 z-50">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">TasteFinder</span>
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-md py-xs shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search cuisines, spots..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors p-xs rounded-full">location_on</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors p-xs rounded-full">account_circle</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-24 pb-32 px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto w-full">
+<!-- Toggle Switch for Demo States (Hidden in production) -->
+<div class="mb-lg flex justify-center">
+<div class="bg-surface-container p-xs rounded-lg inline-flex gap-xs">
+<button class="px-md py-xs rounded-md text-label-md font-label-md transition-all bg-primary text-on-primary" id="btn-empty" onclick="showState('empty')">Empty State</button>
+<button class="px-md py-xs rounded-md text-label-md font-label-md transition-all hover:bg-surface-container-highest" id="btn-fallback" onclick="showState('fallback')">Fallback State</button>
+</div>
+</div>
+<!-- State A: Empty State -->
+<section class="flex flex-col items-center justify-center py-xl text-center animate-in fade-in duration-500" id="state-empty">
+<div class="w-24 h-24 bg-surface-container-high rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant">search_off</span>
+</div>
+<h1 class="text-headline-md font-headline-md text-on-surface mb-sm">No restaurants match</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-md mb-xl">
+                Try relaxing your area, cuisine, minimum rating, or budget. We couldn't find exactly what you're looking for right now.
+            </p>
+<button class="bg-primary text-on-primary px-xl py-md rounded-lg font-title-lg hover:opacity-90 active:scale-95 transition-all shadow-md">
+                Adjust filters
+            </button>
+</section>
+<!-- State B: Fallback State -->
+<section class="hidden animate-in fade-in duration-500" id="state-fallback">
+<!-- Amber Alert Block -->
+<div class="bg-secondary-fixed text-on-secondary-fixed p-md rounded-xl flex items-start gap-md mb-lg shadow-sm border border-secondary-container">
+<span class="material-symbols-outlined text-secondary pt-xs">warning</span>
+<div class="flex-grow">
+<p class="font-title-lg text-title-lg leading-tight">AI ranking unavailable</p>
+<p class="text-body-sm font-body-sm opacity-90 mt-xs">Showing top-rated matches from your filters based on community scores.</p>
+</div>
+</div>
+<!-- Standard Results Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Restaurant Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition-shadow border border-surface-variant/20 group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A premium urban restaurant interior with warm ambient lighting reflecting off polished wooden tables and sophisticated glassware. The atmosphere is cozy and inviting with a modern architectural flair, utilizing soft shadows and golden highlights to create a high-end dining mood consistent with a luxury food-finding app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTiF3QYQ0D241BJpuydyqWgtO5frOQ2US7k_p0NzKLbqCEDiPsapIDe1yOAjrSht8TmC5BNRfeJ0SRrKi94RRrUcqbecJnFmAeJQCvKVYt53-bnHiVh9YlyvPJnEiEm_ctUvGcZeTwYwMjW_ORJB72iCf9scFu72l2iGyq_yC-HDeDtK6PVjDRMBOETq9l-u393Ql4_1GNoQMslwULqh4OjD4mG6D-Uuelc1whHEnJJex-J9LQoMbFmkJaaxDCa4llCkijfyxW66s"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm px-sm py-xs rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.8</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-xs">The Saffron Kitchen</h3>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-[16px]">restaurant</span> Indian • $$$ • 1.2 km away
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Outdoor Seating</span>
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Great for Groups</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition-shadow border border-surface-variant/20 group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An upscale Italian bistro with stone walls and an open kitchen where chefs are busy preparing artisanal dishes. Soft candlelight flickers on the tables, creating an intimate and sophisticated vibe. The lighting is low-key and dramatic, emphasizing textures of food and drink in a premium corporate food design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXBuKayhwI7unYZMfbT8eTYx9OeqviAeVc-YKre26e1tm9MwlNEqpgxvi18MkNgyUkRLIBaOccjomWSQG2qE-LnaKxdWuh1fkxt_HGX6ZZyNuuZP6ebRX7LAwRG9DDcK5Y2c8PDdzUIQ_2yO3ENxQhjQw-0qyIebq-IpCjUKHhTy9TRS9QEJImHeXusBfbqtk_jac6MgxFvuX3kCVMkEIWalsCyfOo0XpWPS8w14ZpYmEG42FRDZfJn2EoPvRnI3ffeSzIWvyZoWM"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm px-sm py-xs rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.6</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-xs">Bistro 22</h3>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-[16px]">restaurant</span> Italian • $$ • 0.8 km away
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Pasta</span>
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Wine Bar</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition-shadow border border-surface-variant/20 group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist modern cafe with floor-to-ceiling windows letting in bright natural daylight. The design features clean lines, white marble counters, and lush green plants. The atmosphere is airy and fresh, perfect for a high-end lunch spot, captured in a bright, modern corporate light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRepm5PNXFjX3BpTn0wRBkyDS9gZdbwqFbI4bbSsqXgZAC7cu_qeEo0rXZQr5kAmzrtSvzf9l1KWGfjUz5Bg9J8a8tmq457y1f3DYr5igXP2OBh_u2lPeY-VIsmqINP6-RblZ420h5kwRdsi1NsVMVEZpAKPZAy2cDezSVJo_5e1UzcFkv4wiJ_8mWognXnGzKe5wv5e32IsdC5qDkil8q4fhHl3j4gg0uRw4By-xG4XVrop_VNCe5vdlfDtX-M84Qab5wUXCRw9g"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm px-sm py-xs rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.5</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-xs">Verde Garden</h3>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-[16px]">restaurant</span> Vegan • $$ • 2.4 km away
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Healthy</span>
+<span class="bg-surface-container px-sm py-xs rounded-full text-label-md text-on-surface-variant">Quiet</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-container-mobile md:px-container-desktop flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container dark:bg-on-background mt-auto">
+<div class="flex flex-col md:flex-row items-center gap-md">
+<span class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed-dim">TasteFinder</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2024 TasteFinder Bangalore</span>
+</div>
+<div class="flex gap-md">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About AI</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help</a>
+</div>
+</footer>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-label-md font-label-md">Discover</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="text-label-md font-label-md">Saved</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-label-md font-label-md">AI Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        function showState(state) {
+            const emptyState = document.getElementById('state-empty');
+            const fallbackState = document.getElementById('state-fallback');
+            const btnEmpty = document.getElementById('btn-empty');
+            const btnFallback = document.getElementById('btn-fallback');
+
+            if (state === 'empty') {
+                emptyState.classList.remove('hidden');
+                fallbackState.classList.add('hidden');
+                btnEmpty.classList.add('bg-primary', 'text-on-primary');
+                btnEmpty.classList.remove('hover:bg-surface-container-highest');
+                btnFallback.classList.remove('bg-primary', 'text-on-primary');
+                btnFallback.classList.add('hover:bg-surface-container-highest');
+            } else {
+                emptyState.classList.add('hidden');
+                fallbackState.classList.remove('hidden');
+                btnFallback.classList.add('bg-primary', 'text-on-primary');
+                btnFallback.classList.remove('hover:bg-surface-container-highest');
+                btnEmpty.classList.remove('bg-primary', 'text-on-primary');
+                btnEmpty.classList.add('hover:bg-surface-container-highest');
+            }
+        }
+    </script>
+</body></html>

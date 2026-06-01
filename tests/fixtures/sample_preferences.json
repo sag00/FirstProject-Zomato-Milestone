@@ -1,0 +1,8 @@
+{
+  "location": "delhi",
+  "budget": "medium",
+  "cuisine": "italian",
+  "min_rating": 4.0,
+  "additional": [],
+  "top_k": 5
+}

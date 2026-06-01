@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteFinder - Finding Your Best Meals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e4e2e1",
+                    "inverse-primary": "#ffb3b1",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#5c5c5c",
+                    "secondary": "#7c5800",
+                    "primary-fixed": "#ffdad8",
+                    "on-background": "#1a1c1c",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary-container": "#fffcfb",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "background": "#f9f9f9",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-secondary-container": "#6b4b00",
+                    "surface-dim": "#dadada",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface": "#1a1c1c",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2f3131",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#271900",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#ffdea8",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "tertiary-container": "#757474",
+                    "primary-container": "#db313f",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5e4200",
+                    "surface-container-highest": "#e2e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "outline-variant": "#e4bebc",
+                    "surface": "#f9f9f9",
+                    "on-surface-variant": "#5b403f",
+                    "secondary-container": "#feb700",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "primary": "#b7122a",
+                    "secondary-fixed-dim": "#ffba20",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary-fixed-variant": "#474747"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-desktop": "40px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin-mobile": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["DM Sans"],
+                    "body-lg": ["DM Sans"],
+                    "display-lg": ["DM Sans"],
+                    "title-lg": ["DM Sans"],
+                    "body-sm": ["DM Sans"],
+                    "headline-md": ["DM Sans"],
+                    "headline-lg-mobile": ["DM Sans"],
+                    "label-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-skeleton {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .loader-ring {
+            border: 3px solid rgba(183, 18, 42, 0.1);
+            border-top: 3px solid #b7122a;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-container-mobile md:px-container-desktop h-16 fixed top-0 left-0 z-50 bg-surface dark:bg-on-background shadow-sm">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">TasteFinder</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-xl mx-xl">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</div>
+<div class="w-full bg-surface-container-low h-10 rounded-full px-10 flex items-center text-on-surface-variant opacity-60">
+                    Search for tastes...
+                </div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined">location_on</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-mobile md:px-container-desktop min-h-screen flex flex-col items-center">
+<!-- Centered Main Loader -->
+<div class="w-full max-w-2xl flex flex-col items-center justify-center py-xl text-center">
+<div class="loader-ring mb-md"></div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-xs">Finding and ranking restaurants...</h1>
+<p class="text-on-surface-variant font-body-lg" id="status-text">Filtering matches</p>
+<!-- Progress Indicator -->
+<div class="mt-lg flex gap-xs items-center">
+<div class="w-2 h-2 rounded-full bg-primary" id="dot-1"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest" id="dot-2"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest" id="dot-3"></div>
+</div>
+</div>
+<!-- Skeleton Content Grid -->
+<div class="w-full mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Skeleton Card 1: Filtering matches -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container border-opacity-50 pulse-skeleton">
+<div class="aspect-[16/9] bg-surface-container-highest"></div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="h-6 w-2/3 bg-surface-container-highest rounded"></div>
+<div class="h-6 w-12 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="space-y-xs">
+<div class="h-4 w-full bg-surface-container-highest rounded"></div>
+<div class="h-4 w-5/6 bg-surface-container-highest rounded"></div>
+</div>
+<div class="pt-sm border-t border-surface-container flex gap-xs">
+<div class="h-6 w-16 bg-primary-fixed rounded-full"></div>
+<div class="h-6 w-20 bg-surface-container-highest rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Skeleton Card 2: Asking AI -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container border-opacity-50 pulse-skeleton" style="animation-delay: 0.2s">
+<div class="aspect-[16/9] bg-surface-container-highest"></div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="h-6 w-2/3 bg-surface-container-highest rounded"></div>
+<div class="h-6 w-12 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="space-y-xs">
+<div class="h-4 w-full bg-surface-container-highest rounded"></div>
+<div class="h-4 w-5/6 bg-surface-container-highest rounded"></div>
+</div>
+<div class="pt-sm border-t border-surface-container flex gap-xs">
+<div class="h-6 w-16 bg-primary-fixed rounded-full"></div>
+<div class="h-6 w-20 bg-surface-container-highest rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Skeleton Card 3: Preparing your list -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-surface-container border-opacity-50 pulse-skeleton" style="animation-delay: 0.4s">
+<div class="aspect-[16/9] bg-surface-container-highest"></div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="h-6 w-2/3 bg-surface-container-highest rounded"></div>
+<div class="h-6 w-12 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="space-y-xs">
+<div class="h-4 w-full bg-surface-container-highest rounded"></div>
+<div class="h-4 w-5/6 bg-surface-container-highest rounded"></div>
+</div>
+<div class="pt-sm border-t border-surface-container flex gap-xs">
+<div class="h-6 w-16 bg-primary-fixed rounded-full"></div>
+<div class="h-6 w-20 bg-surface-container-highest rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Supplemental Search Suggestion Skeleton -->
+<div class="w-full mt-xl max-w-xl mx-auto flex flex-col items-center gap-md">
+<div class="h-1 bg-surface-container-highest w-1/4 rounded-full opacity-20"></div>
+<div class="flex flex-wrap justify-center gap-sm">
+<div class="h-8 w-24 bg-surface-container rounded-full pulse-skeleton"></div>
+<div class="h-8 w-32 bg-surface-container rounded-full pulse-skeleton" style="animation-delay: 0.1s"></div>
+<div class="h-8 w-20 bg-surface-container rounded-full pulse-skeleton" style="animation-delay: 0.2s"></div>
+<div class="h-8 w-28 bg-surface-container rounded-full pulse-skeleton" style="animation-delay: 0.3s"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-label-md font-label-md">Discover</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="text-label-md font-label-md">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-label-md font-label-md">AI Chat</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple script to cycle the loading text and dots
+        const steps = ['Filtering matches', 'Asking AI', 'Preparing your list'];
+        let currentStep = 0;
+        const statusText = document.getElementById('status-text');
+        
+        setInterval(() => {
+            currentStep = (currentStep + 1) % steps.length;
+            statusText.textContent = steps[currentStep];
+            
+            // Update dots
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i - 1 === currentStep) {
+                    dot.classList.replace('bg-surface-container-highest', 'bg-primary');
+                } else {
+                    dot.classList.replace('bg-primary', 'bg-surface-container-highest');
+                }
+            }
+        }, 1500);
+    </script>
+</body></html>
