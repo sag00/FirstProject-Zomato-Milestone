@@ -30,7 +30,7 @@ def get_service():
     service = RecommendationService()
     # Eagerly load/ingest on startup if not already there
     try:
-        service.filter_engine
+        _ = service.filter_engine
     except Exception as exc:
         logger.error(f"Error loading filter engine on startup: {exc}")
     return service
